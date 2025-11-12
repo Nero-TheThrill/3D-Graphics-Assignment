@@ -43,22 +43,9 @@ int main()
     //---VAO & VBO Setup---------------------------------------------------------------------------------------------//
 	//                                                                                                               //
     GLuint vao, vbo, ebo;
-    glCreateVertexArrays(1, &vao);
-    glCreateBuffers(1, &vbo);
-    glCreateBuffers(1, &ebo);
 
-    glNamedBufferData(vbo, sizeof(vertices), vertices, GL_STATIC_DRAW);
-    glNamedBufferData(ebo, sizeof(indices), indices, GL_STATIC_DRAW);
-
-    glBindVertexArray(vao);
-    glVertexArrayElementBuffer(vao, ebo);
-    glVertexArrayVertexBuffer(vao, 0, vbo, 0, 6 * sizeof(float));
-    glEnableVertexArrayAttrib(vao, 0);
-    glEnableVertexArrayAttrib(vao, 1);
-    glVertexArrayAttribFormat(vao, 0, 3, GL_FLOAT, GL_FALSE, 0);
-    glVertexArrayAttribFormat(vao, 1, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float));
-    glVertexArrayAttribBinding(vao, 0, 0);
-    glVertexArrayAttribBinding(vao, 1, 0);
+    //TODO: Create vertex array object, vertex buffer object, and element buffer object.
+    //      Specify data format for gpu to read data. (pos.x, pos.y, pos.z, norm.x, norm.y, norm.z)
 
     GLuint icoVao, icoVbo, icoEbo;
     glCreateVertexArrays(1, &icoVao);
@@ -100,20 +87,8 @@ int main()
 
     }
 
-    GLenum buffers[3] = { GL_COLOR_ATTACHMENT0, GL_COLOR_ATTACHMENT1, GL_COLOR_ATTACHMENT2 };
+    //TODO: Create framebuffer object. Create & attach necessary attachments to the framebuffer object.
 
-    glCreateFramebuffers(1, &fbo);
-    glCreateRenderbuffers(1, &rbo);
-    glNamedRenderbufferStorage(rbo, GL_DEPTH_COMPONENT24, width, height);
-    glNamedFramebufferRenderbuffer(fbo, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, rbo);
-    glNamedFramebufferTexture(fbo, GL_COLOR_ATTACHMENT0, gBuffers[0], 0);
-    glNamedFramebufferTexture(fbo, GL_COLOR_ATTACHMENT1, gBuffers[1], 0);
-    glNamedFramebufferTexture(fbo, GL_COLOR_ATTACHMENT2, gBuffers[2], 0);
-    glNamedFramebufferDrawBuffers(fbo, 3, buffers);
-    if (glCheckNamedFramebufferStatus(fbo, GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
-    {
-        return -1;
-    }
     //---------------------------------------------------------------------------------------------------------------//
 #endif
 
@@ -134,7 +109,6 @@ int main()
         glViewport(0, 0, width, height);
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-
 
         glUseProgram(firstPassShader);
         glBindVertexArray(icoVao);
@@ -193,14 +167,9 @@ int main()
 
     	//---Blit--------------------------------------------------------------------------------------------------------//
         //                                                                                                               //
-        glBindFramebuffer(GL_READ_FRAMEBUFFER, fbo);
-        glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-        glBlitFramebuffer(
-            0, 0, width, height,
-            0, 0, width, height, 
-            GL_DEPTH_BUFFER_BIT, 
-            GL_NEAREST
-        );
+
+        //TODO: Bind fbo as a read framebuffer, default fb as a draw framebuffer. Then blit.
+
         //---------------------------------------------------------------------------------------------------------------//
 
 
