@@ -1,4 +1,4 @@
-#define DEFERREDs
+#define DEFERRED
 
 #define GLAD_GL_IMPLEMENTATION
 
